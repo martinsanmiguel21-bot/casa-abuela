@@ -19,14 +19,14 @@ window.armaExcel=async({gente,cosas,nadie,clave})=>{
  const alto=(t,w)=>Math.max(1,Math.ceil(String(t).length*1.04/(w-2)));
 
  // 1. Una columna por persona
- {const an=cols.map(()=>38),h=hoja('Qué quiere cada uno','Qué quiere cada uno','Actualizado el '+hoy+'.  ★ = es lo que más quiere.  Amarillo = también lo quiere otra persona.',an,4);
+ {const an=cols.map(()=>38),h=hoja('Qué quiere cada uno','Qué quiere cada uno','Actualizado el '+hoy+'.  Amarillo = también lo quiere otra persona.',an,4);
   const L=cols.map(c=>cosas.filter(o=>q(o,c)).sort((a,b)=>(q(b,c)==='★')-(q(a,c)==='★')||a.n.localeCompare(b.n,'es')));
   cols.forEach((c,i)=>{cab(h.getCell(3,i+1),c.n,tono(i)[0],1);h.getCell(3,i+1).font={name:F,size:16,bold:true,color:{argb:'FFFFFFFF'}};const s=h.getCell(4,i+1),n=L[i].length;s.value=c.g?n===1?'1 cosa':n+' cosas':'Todavía no entró';s.font={name:F,size:11,bold:true,color:{argb:tono(i)[0]}};s.fill=pinta(tono(i)[1]);s.alignment={horizontal:'center',vertical:'middle'};s.border=borde});
   h.getRow(3).height=30;h.getRow(4).height=20;const M=Math.max(1,...L.map(l=>l.length));
   for(let r=0;r<M;r++){let ln=1;cols.forEach((c,i)=>{const o=L[i][r],x=h.getCell(r+5,i+1);x.border=borde;x.alignment={vertical:'middle',horizontal:'left',wrapText:true,indent:1};if(!o)return;const es=q(o,c)==='★',t=(es?'★ ':'')+o.n;x.value={richText:[{text:t,font:{name:F,size:12,bold:es,color:{argb:TINTA}}},{text:'  '+o.c.replace(/-/g,'\u2011').replace(/ /g,'\u00a0'),font:{name:F,size:10,color:{argb:GRIS}}}]};if(cuantos(o)>1)x.fill=pinta(AMA);ln=Math.max(ln,alto(t+'  '+o.c,38))});h.getRow(r+5).height=ln*16+8}}
 
  // 2. Una fila por cosa
- {const an=[40,24,15,...cols.map(()=>13),24,26],n=an.length,h=hoja('Cosa por cosa','Cosa por cosa','Primero van las que quieren varios y hay que resolver.  ✓ = la quiere.  ★ = es lo que más quiere.  Con las flechitas de los títulos podés filtrar.',an,3);
+ {const an=[40,24,15,...cols.map(()=>13),24,26],n=an.length,h=hoja('Cosa por cosa','Cosa por cosa','Primero van las que quieren varios y hay que resolver.  ✓ = la quiere.  Con las flechitas de los títulos podés filtrar.',an,3);
   ['Cosa','Dónde está','Código',...cols.map(c=>c.n),'Situación','Qué se decidió'].forEach((t,i)=>cab(h.getCell(3,i+1),t,i>2&&i<n-2?tono(i-3)[0]:TINTA,i>1&&i<n-2));h.getRow(3).height=28;
   const pes=o=>o.dec?2:cuantos(o)>1?0:1;
   const O=[...cosas].sort((a,b)=>pes(a)-pes(b)||cuantos(b)-cuantos(a)||a.l.localeCompare(b.l,'es')||a.n.localeCompare(b.n,'es'));
