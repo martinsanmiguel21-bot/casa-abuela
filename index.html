@@ -68,7 +68,7 @@ dialog{border:0;background:var(--bg);color:var(--ink);padding:0;margin:auto auto
 <dialog id="wa" aria-labelledby="wh"><div id="wc"></div></dialog><dialog id="ag" aria-labelledby="agt"><div id="agc"></div></dialog><dialog id="z" aria-labelledby="zh"><div id="zc"></div></dialog><p id="to" role="status" popover="manual"></p>
 <script src="supabase.js"></script><script src="base.js"></script><script src="tabla.js?v=4"></script><script src="datos.js"></script><script src="casa.js"></script><script src="fotos.js?v=3"></script>
 <script>{
-const $=i=>document.getElementById(i),V=$('v'),K='abuela-v1',e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const $=i=>document.getElementById(i),V=$('v'),K='abuela-v2',e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const quieto=matchMedia('(prefers-reduced-motion:reduce)');
 // S: la persona de este teléfono {n nombre, k clave, p elegidas {código:{v:"g"|"m",t}}}. D: cambios que todavía no llegaron a la base. G: todas las personas. F: destino decidido de cada cosa
 let S={n:'',k:'',p:{}},D={},G=new Map(),F=new Map(),sel=0,col=null,fin=null,ok=false,solo='',busy=false,asked='',cur=null,seq=[],zc='';
